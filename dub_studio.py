@@ -37,13 +37,13 @@ import argparse
 import base64
 import math
 import os
+import re
 import shutil
 import subprocess
-import sys
 import tempfile
 import time
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import List, Optional
 
 from pydub import AudioSegment
@@ -347,14 +347,11 @@ def build_language_track(segments: List[Segment], workdir: str, lang_tag: str, t
 # keeps every cue's on-screen window inside the chunk's true timing rather
 # than guessing at speech pace, while avoiding one giant subtitle per chunk.
 
-import re as _re
-
-
 def _split_chunk_text(text: str, max_chars: int = 84) -> List[str]:
     text = text.strip()
     if not text:
         return []
-    sentences = [s.strip() for s in _re.split(r'(?<=[.!?।])\s+', text) if s.strip()]
+    sentences = [s.strip() for s in re.split(r'(?<=[.!?।])\s+', text) if s.strip()]
     if not sentences:
         sentences = [text]
     pieces = []
